@@ -1,0 +1,10 @@
+wwwroot\images\doctors\dr-ahmed-hassan.jpg
+wwwroot\images\doctors\dr-fatima-elsayed.jpg
+wwwroot\images\hotels\cairo-grand.jpg
+wwwroot\images\hotels\nile-plaza.jpg
+wwwroot\images\transport\sedan.jpg
+wwwroot\images\transport\suv.jpg
+wwwroot\images\transport\wheelchair-van.jpg
+wwwroot\images\doctors\bc294406-5383-49ba-92e5-4a2255892710.png
+wwwroot\uploads\medical-records\986f1d23-725e-4d4a-a3f5-408504a16139.jpg
+wwwroot\uploads\medical-records\beb86fc0-4b5a-4131-9664-c4df609728e1.png

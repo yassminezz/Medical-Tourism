@@ -1,0 +1,40 @@
+using Microsoft.EntityFrameworkCore;
+using NileCareAPI.Data;
+using NileCareAPI.Models;
+
+namespace NileCareAPI.Repositories;
+
+public class HotelRepository : IHotelRepository
+{
+    private readonly NileCareDbContextV2 _context;
+
+    public HotelRepository(NileCareDbContextV2 context)
+    {
+        _context = context;
+    }
+
+    public async Task<List<Hotel>> GetAllAsync()
+    {
+        return await _context.Hotels.ToListAsync();
+    }
+
+    public async Task<Hotel?> GetByIdAsync(int id)
+    {
+        return await _context.Hotels.FindAsync(id);
+    }
+
+    public async Task<List<Hotel>> SearchAsync(string? city, bool? wheelchairAccessible)
+    {
+        var query = _context.Hotels.AsQueryable();
+
+        if (!string.IsNullOrEmpty(city))
+            query = query.Where(h => h.City.Contains(city));
+
+        if (wheelchairAccessible.HasValue && wheelchairAccessible.Value)
+            query = query.Where(h => h.WheelchairAccessible);
+
+        return await query.ToListAsync();
+    }
+}
+
+
